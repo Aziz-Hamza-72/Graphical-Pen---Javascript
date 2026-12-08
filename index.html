@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOT</title>
+    <link rel="stylesheet" href="files/BK_Fonts.css">
+    <style>
+        body {
+            background-image: url(files/ACRICEPR.GIF);
+            width: 100%;
+            height: auto;
+            padding: 0px;
+            margin: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas" style="border: 2px solid black;"></canvas>
+    <script>
+        window.onload = function() {
+            var cnv = document.getElementById('canvas');
+            var ctx = cnv.getContext('2d');
+            cnv.width = innerWidth;
+            cnv.height = innerHeight;
+            let painting = false;
+
+            function drawimg(e) {
+                if (!painting) return;
+                ctx.lineWidth = 10;
+                ctx.strokeStyle = "white";
+                ctx.lineCap = 'round';
+                ctx.lineTo(e.clientX, e.clientY);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(e.clientX, e.clientY);
+            }
+
+            function startPos() {
+                painting = true;
+            }
+
+            function finishPos() {
+                painting = false;
+                ctx.beginPath()
+            }
+            canvas.addEventListener('mousedown', startPos);
+            canvas.addEventListener('mouseup', finishPos);
+            canvas.addEventListener('mousemove', drawimg);
+
+        }
+    </script>
+</body>
+
+</html>
